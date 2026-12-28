@@ -8,15 +8,15 @@ An end-to-end analysis of 30,000 Instagram posts from 20 accounts (Nov 2024 - No
 
 1. How are the accounts performing overall, and is engagement growing?
 2. Where does engagement come from: a few posts or all of them?
-3. What separates a viral post from a low performer?
+3. How do posts labelled Viral differ from posts labelled Low?
 4. Do format, topic, posting time, CTAs or hashtags actually change engagement?
 5. Which accounts are above or below the benchmark?
 
 ## Key findings
 
 - **Engagement is concentrated:** the top 10% of posts generate **34%** of all engagement, and the top 20% generate over half.
-- **Viral posts don't reach more people. They convert more of them.** Viral and Low posts both reach ~6,200 accounts, but Viral posts get **3.7x the engagement**.
-- **Format and timing barely matter in this data.** The best vs worst media type, category, weekday or daypart differ by **0.17 percentage points or less** (around a 4.2% baseline), and the confidence intervals overlap. The gap between performance tiers is 5.07 points.
+- **Performance tiers describe results, they don't explain them.** Viral and Low posts both reach ~6,200 accounts, and Viral posts get **3.7x the engagement**. But 89% of tier labels match a plain engagement-rate quartile, so most of that gap comes from how the label is defined.
+- **Format and timing barely matter in this data.** The best vs worst media type, category, weekday or daypart differ by **0.17 percentage points or less** (around a 4.2% baseline), and the confidence intervals overlap.
 - **Small accounts punch above their weight:** accounts under 5K followers reach **1.6x** their follower count per post, while 10K+ accounts reach **0.39x**.
 - **Data quality matters:** several fields failed logic checks (e.g. every account is labelled both "brand" and "creator", and follower growth is unrelated to reach), so I excluded them from conclusions.
 
@@ -24,14 +24,14 @@ Full write-up: [docs/insights.md](docs/insights.md) · Data checks: [docs/data_q
 
 ## Dashboard
 
-Four pages: **Overview**, **What drives engagement**, **Content & timing**, **Account benchmarking**.
+Five pages: **Overview**, **What drives engagement**, **Content & timing**, **Account benchmarking**, **About the data**.
 
-<!-- Add screenshots after building the report:
+Open [powerbi/Instagram_Engagement_Dashboard.pbix](powerbi/Instagram_Engagement_Dashboard.pbix) in Power BI Desktop. The data is embedded, so it works without running anything.
+
 ![Overview](images/overview.png)
 ![What drives engagement](images/drivers.png)
 ![Content & timing](images/content_timing.png)
 ![Account benchmarking](images/accounts.png)
--->
 
 Build steps, visuals and DAX are in [powerbi/dashboard_guide.md](powerbi/dashboard_guide.md) and [powerbi/dax_measures.md](powerbi/dax_measures.md).
 
@@ -43,7 +43,7 @@ data/instagram_posts.csv
         ▼
 01_create_table.sql      raw table, typed columns
 02_load_data.sql         load CSV
-03_data_quality_checks   8 checks: nulls, duplicates, formula, logic rules
+03_data_quality_checks   9 checks: nulls, duplicates, formula, logic rules
 04_data_model.sql        star schema: fact_posts + dim_account (+ dim_date in DAX)
 05_analysis.sql          14 queries across 5 business questions
         │
@@ -70,6 +70,10 @@ One choice worth calling out: group-level engagement rate is calculated as `SUM(
 │   ├── data_quality/                results of each check
 │   └── analysis/                    results of each analysis query
 ├── powerbi/
+│   ├── Instagram_Engagement_Dashboard.pbix   finished report
+│   ├── Instagram_Engagement_Dashboard.pbip   same report as text files (for Git)
+│   ├── Instagram.Report/            pages and visuals
+│   ├── Instagram.SemanticModel/     tables, relationships, measures
 │   ├── dashboard_guide.md           page-by-page layout
 │   ├── dax_measures.md              all measures and calculated tables
 │   └── theme.json                   report theme

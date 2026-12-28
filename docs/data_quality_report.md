@@ -17,13 +17,14 @@ The file is technically clean: no nulls, no duplicates, and the derived columns 
 | 6 | Reels Feed traffic only for reels | 16-17% of images and carousels come "from the Reels Feed" | Fail |
 | 7 | Followers gained related to reach / engagement | Correlation -0.005 with both; uniform 0-1,000 | Fail |
 | 8 | Performance label is a cut-off on engagement | Ranges overlap almost completely | Info |
+| 9 | Performance label is independent of engagement rate | **89%** of labels match a plain engagement-rate quartile (25% expected by chance) | Caution |
 
 ## What I did about it
 
 - **account_type**: left on the post row but kept out of `dim_account` and out of account-level analysis. It behaves like a random post attribute, not an account property.
 - **followers_gained**: kept, but not used as a success metric. Query E1 shows Low and Viral posts both average ~500 new followers, so it can't measure ROI here.
 - **traffic_source**: reported as-is, with a note that the source/format combinations aren't fully realistic.
-- **performance tier**: treated as a given label (like an external rating), not something I can rebuild from the metrics.
+- **performance tier**: used to describe posts, not to explain engagement. The full ranges overlap (check 8), but that comes from outliers: ranking posts by engagement rate alone rebuilds 89% of the labels (check 9). Gaps in engagement between tiers are therefore largely built into the label.
 - **engagement_rate**: recalculated from the parts and aggregated as a weighted rate.
 
 ## Why it matters

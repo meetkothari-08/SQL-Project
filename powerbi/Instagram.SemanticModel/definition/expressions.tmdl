@@ -1,0 +1,6 @@
+/// Folder that holds this repo. Change it in Transform data > Edit parameters.
+expression ProjectFolder = "C:\SQL-Project" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 32e4425d-2d7d-489a-98fd-7e7bcf983a78
+
+	annotation PBI_ResultType = Text
+

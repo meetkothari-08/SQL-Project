@@ -15,9 +15,9 @@ Monthly engagement rate stayed in a narrow 4.07%-4.30% band across all full mont
 - The **top 10% of posts drive 34% of all engagement**; the top 20% drive 51.5% (B1).
 - The bottom half of posts together produce only 18%.
 
-**So what:** average-based reporting hides where results come from. It's more useful to track how many posts reach the top tier than to track the average post.
+**So what:** average-based reporting hides where results come from. It's more useful to track how much engagement the top 10% of posts bring in than to track the average post.
 
-## 2. Viral posts don't get more reach. They get more interaction per view
+## 2. Performance tiers describe engagement rate, they don't explain it
 
 | Tier | Avg reach | Avg engagement | Engagement rate | vs Low |
 |---|---|---|---|---|
@@ -28,8 +28,9 @@ Monthly engagement rate stayed in a narrow 4.07%-4.30% band across all full mont
 
 - Reach is basically the same in every tier (~6,200). Viral posts actually have *fewer* impressions (B2).
 - The interaction mix is the same in every tier: ~81% likes, 12% saves, 4% shares, 2% comments (B3). Viral posts get more of everything, not more of one type.
+- **The tier label mostly restates engagement rate.** Splitting all posts into four equal groups by engagement rate alone gives the same tier for 89% of posts. The engagement gap between tiers is therefore largely built into the label. (Data quality check 9, in [`sql/03_data_quality_checks.sql`](../sql/03_data_quality_checks.sql).)
 
-**So what:** better performance came from converting viewers, not from distribution. Strategy should focus on what makes a post worth interacting with (the creative itself), not just on boosting reach.
+**So what:** the tiers are useful for describing posts, but they can't show what causes high engagement. What the data does show is that reach is about the same in every tier, so a higher tier doesn't mean a post was seen by more people.
 
 ## 3. Format, topic and timing barely move engagement rate
 
@@ -48,7 +49,7 @@ Monthly engagement rate stayed in a narrow 4.07%-4.30% band across all full mont
 - The 95% confidence intervals for reel (4.17-4.28%), image (4.18-4.27%) and carousel (4.14-4.23%) all overlap, so no format is a statistically clear winner (C1).
 - The category x format matrix (C2) and weekday x daypart heatmap (C3) stay within roughly 3.9%-4.4% everywhere.
 
-**So what:** in this data, "post a reel at 6pm" style rules aren't supported. The gap between a Viral and a Low post is about 30x bigger than the gap created by any of the other levers.
+**So what:** in this data, "post a reel at 6pm" style rules aren't supported. No content or timing lever moves engagement rate by more than 0.17 points. The 5.07-point tier gap is listed for reference only: tier closely follows engagement rate, so it isn't a lever and the two shouldn't be compared as if it were.
 
 ## 4. Account benchmarking
 
@@ -63,8 +64,8 @@ Monthly engagement rate stayed in a narrow 4.07%-4.30% band across all full mont
 
 ## Recommendations
 
-1. **Track top-tier share, not averages.** Report "% of posts in High/Viral" alongside engagement rate, because 20% of posts drive half the results.
-2. **Study the creative of Viral posts.** Since reach isn't the difference, the next step is a qualitative review (hook, visuals, topic angle) of top-decile posts. That needs data this file doesn't have.
+1. **Track concentration, not just averages.** Report the share of engagement from the top 10% and 20% of posts alongside engagement rate, because 20% of posts drive half the results. The share of posts in High/Viral is less useful overall, because each tier holds 25% of posts by design.
+2. **Look outside this dataset for causes.** None of the fields here explain why some posts do better. A review of the creative (hook, visuals, topic angle) in top-decile posts is a reasonable next step, but it needs data this file doesn't have.
 3. **Don't build a posting schedule from this data.** Timing and format effects are within noise; A/B tests would be needed before committing to a rule.
 4. **Review Account 06.** It underperforms the benchmark by 4.8%, the largest gap of any account.
 5. **Fix tracking before using growth metrics.** Account type, traffic source and followers gained need to be validated at the source.

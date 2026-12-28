@@ -1,6 +1,10 @@
 # Power BI Dashboard: Build Guide
 
-Four pages, each answering one question. Building it takes about 2-3 hours.
+The finished report is in this folder: open `Instagram_Engagement_Dashboard.pbix`. The steps below explain how it is put together.
+
+**To refresh the data:** run `python scripts/run_pipeline.py`, then in Power BI go to **Transform data > Edit parameters**, set `ProjectFolder` to the folder that holds this repo, and click **Refresh**.
+
+**To edit it as text:** open `Instagram_Engagement_Dashboard.pbip` instead. It needs `ProjectFolder` set and one refresh before it shows data. Keep the repo in a short path, because Windows limits path length.
 
 ## 0. Setup
 

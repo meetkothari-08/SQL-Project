@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ProjectFolder","fact_posts","dim_account","lever_impact"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_posts
+ref table dim_account
+ref table dim_date
+ref table lever_impact
+ref table dq_checks
+ref table _Measures
+
+ref cultureInfo en-US
+

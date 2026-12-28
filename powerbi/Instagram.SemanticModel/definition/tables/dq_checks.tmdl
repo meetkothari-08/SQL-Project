@@ -1,0 +1,50 @@
+table dq_checks
+	lineageTag: 844dd408-a330-4157-9012-cfaf73b8d290
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 09443270-c322-44d0-96df-749e2e7437be
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	column Check
+		dataType: string
+		lineageTag: 842ec1e7-c8aa-42b8-a9f4-c639aae153ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Check]
+
+	column Result
+		dataType: string
+		lineageTag: 369e1e6d-ea31-4e2f-8958-1ed5e5eafa9f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Result]
+
+	column Status
+		dataType: string
+		lineageTag: 9f2d0296-f9fe-4f2e-aa14-a4c43b599ad8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+	partition dq_checks = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Order", INTEGER, "Check", STRING, "Result", STRING, "Status", STRING,
+				    {
+				        { 1, "Nulls and duplicate post IDs", "0 nulls, 0 duplicates in 29,999 rows", "Pass" },
+				        { 2, "Date, hour and weekday match the timestamp", "0 mismatches", "Pass" },
+				        { 3, "Engagement rate = interactions / impressions", "Rounding differences only", "Pass" },
+				        { 4, "Reach never exceeds impressions, no negatives", "0 violations", "Pass" },
+				        { 5, "Followers gained never exceeds reach", "55 posts break the rule", "Fail" },
+				        { 6, "One account type per account", "All 20 accounts are both brand and creator", "Fail" },
+				        { 7, "Reels Feed traffic only on reels", "16-17% of images and carousels too", "Fail" },
+				        { 8, "Followers gained relates to reach", "Correlation of -0.005", "Fail" },
+				        { 9, "Performance tier is independent of engagement rate", "89% match a plain engagement-rate quartile", "Caution" }
+				    }
+				)
+

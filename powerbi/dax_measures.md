@@ -37,14 +37,17 @@ After creating it: Table tools > **Mark as date table** (column `Date`). Sort `M
 
 ## Calculated columns (in `fact_posts`)
 
-Engagement decile (1 = top 10% of posts), used for the concentration chart:
+Engagement decile (1 = top 10% of posts), used for the concentration chart. `ROWNUMBER` gives tied posts different positions, so the groups match `NTILE(10)` in the SQL (`RANKX` would put ties in the same group):
 
 ```DAX
 Engagement Decile =
 VAR PostRank =
-    RANKX ( ALL ( fact_posts ), fact_posts[total_engagement], , DESC, SKIP )
+    ROWNUMBER (
+        ALL ( fact_posts[post_id], fact_posts[total_engagement] ),
+        ORDERBY ( fact_posts[total_engagement], DESC, fact_posts[post_id], ASC )
+    )
 RETURN
-    ROUNDUP ( DIVIDE ( PostRank, COUNTROWS ( ALL ( fact_posts ) ) ) * 10, 0 )
+    INT ( DIVIDE ( ( PostRank - 1 ) * 10, COUNTROWS ( ALL ( fact_posts ) ) ) ) + 1
 ```
 
 ```DAX
@@ -166,8 +169,12 @@ DIVIDE (
 
 ```DAX
 Account ER Rank =
-RANKX ( ALLSELECTED ( dim_account[account_name] ), [Engagement Rate], , DESC, DENSE )
+IF (
+    HASONEVALUE ( dim_account[account_name] ),
+    RANKX ( ALLSELECTED ( dim_account ), [Engagement Rate], , DESC, DENSE )
+)
 ```
+Rank over the whole `dim_account` table, not just `account_name`. Otherwise every account ranks 1 as soon as `size_tier` or `follower_count` is in the same visual.
 
 ---
 

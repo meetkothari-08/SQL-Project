@@ -1,0 +1,260 @@
+table fact_posts
+	lineageTag: 5150bac2-d7db-43e5-a9ac-15de56b65c3d
+
+	/// 1 = top 10% of posts by total engagement
+	column 'Engagement Decile' =
+			VAR PostRank =
+			    ROWNUMBER (
+			        ALL ( fact_posts[post_id], fact_posts[total_engagement] ),
+			        ORDERBY ( fact_posts[total_engagement], DESC, fact_posts[post_id], ASC )
+			    )
+			RETURN
+			    INT ( DIVIDE ( ( PostRank - 1 ) * 10, COUNTROWS ( ALL ( fact_posts ) ) ) ) + 1
+		dataType: int64
+		formatString: 0
+		lineageTag: ed68d267-127e-489c-9618-c7acf6a08db5
+		summarizeBy: none
+
+	column 'Decile Label' =
+			IF (
+			    fact_posts[Engagement Decile] = 1,
+			    "Top 10%",
+			    ( fact_posts[Engagement Decile] - 1 ) * 10 & "-" & fact_posts[Engagement Decile] * 10 & "%"
+			)
+		dataType: string
+		lineageTag: 4dfda476-a42e-42f8-898f-ce9f13ad7281
+		summarizeBy: none
+		sortByColumn: 'Engagement Decile'
+
+	column daypart_order = INT ( fact_posts[post_hour] / 6 ) + 1
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c519591-01ee-432b-ae18-185f339ec39d
+		summarizeBy: none
+
+	column hashtag_band_order = SWITCH ( TRUE (), fact_posts[hashtags_count] <= 3, 1, fact_posts[hashtags_count] <= 8, 2, fact_posts[hashtags_count] <= 12, 3, 4 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85e57a6a-8431-448d-9922-f602a3933789
+		summarizeBy: none
+
+	column post_id
+		dataType: string
+		lineageTag: 1441cf69-5d96-4a75-810e-9e8ab2eb729e
+		summarizeBy: none
+		sourceColumn: post_id
+
+	column account_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4438f4b-7c46-4560-8f80-d767a07bcb7a
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column account_type
+		dataType: string
+		lineageTag: a2d41724-eba6-4978-a2d3-7d520545fd67
+		summarizeBy: none
+		sourceColumn: account_type
+
+	column post_datetime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: a01f3f11-d534-4e7a-ab60-ef7accd11fbd
+		summarizeBy: none
+		sourceColumn: post_datetime
+
+	column post_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: a017c6bb-e293-4a75-8f26-8bf7b3f3d618
+		summarizeBy: none
+		sourceColumn: post_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column post_month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 5cd031f5-453f-48c9-afd2-d9b0779f77a4
+		summarizeBy: none
+		sourceColumn: post_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column post_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 8acea93b-4b4b-43d4-ac82-33e9c310b1a3
+		summarizeBy: none
+		sourceColumn: post_hour
+
+	column day_of_week
+		dataType: string
+		lineageTag: c78e9165-7cdd-451e-981b-3361e79add67
+		summarizeBy: none
+		sourceColumn: day_of_week
+		sortByColumn: day_of_week_num
+
+	column day_of_week_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: af6bf87d-120c-4a59-99c6-0f38d1db1bda
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+	column daypart
+		dataType: string
+		lineageTag: 83e10988-4243-436a-a7f6-e7c1edcb8436
+		summarizeBy: none
+		sourceColumn: daypart
+		sortByColumn: daypart_order
+
+	column media_type
+		dataType: string
+		lineageTag: c4ca49a3-6b00-4075-a63f-3b821d0612a6
+		summarizeBy: none
+		sourceColumn: media_type
+
+	column content_category
+		dataType: string
+		lineageTag: 99ad55b6-c8ce-4e4e-b96c-24d0468870a8
+		summarizeBy: none
+		sourceColumn: content_category
+
+	column traffic_source
+		dataType: string
+		lineageTag: 4008d18d-e791-457b-bac4-23bd7707e5a2
+		summarizeBy: none
+		sourceColumn: traffic_source
+
+	column has_call_to_action
+		dataType: boolean
+		lineageTag: e0ac1002-15ca-4d15-bd75-5bae2ab24518
+		summarizeBy: none
+		sourceColumn: has_call_to_action
+
+	column caption_length
+		dataType: int64
+		formatString: 0
+		lineageTag: cf8d46db-2adc-4737-b664-8d5060f018e4
+		summarizeBy: none
+		sourceColumn: caption_length
+
+	column caption_band
+		dataType: string
+		lineageTag: 9b8230ab-e8dd-45ec-b0e8-ef9a65c82650
+		summarizeBy: none
+		sourceColumn: caption_band
+
+	column hashtags_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b79cfa-094d-44f1-ac7d-03befe16f0c4
+		summarizeBy: none
+		sourceColumn: hashtags_count
+
+	column hashtag_band
+		dataType: string
+		lineageTag: ee9ccdd7-da86-42eb-97f5-f3191874347f
+		summarizeBy: none
+		sourceColumn: hashtag_band
+		sortByColumn: hashtag_band_order
+
+	column likes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5847d9c6-b34a-4e2a-970a-9f7e3793e7d7
+		summarizeBy: sum
+		sourceColumn: likes
+
+	column comments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6eb19dd6-b850-48ad-81f4-cf08cfe20543
+		summarizeBy: sum
+		sourceColumn: comments
+
+	column shares
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3051f8f5-7029-4337-a897-672da7001a2f
+		summarizeBy: sum
+		sourceColumn: shares
+
+	column saves
+		dataType: int64
+		formatString: #,0
+		lineageTag: 98ed696d-b41b-4976-8d19-78f8c8aebcb5
+		summarizeBy: sum
+		sourceColumn: saves
+
+	column total_engagement
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b9e4b1c-8d3e-45cf-9d06-3ce548d4a957
+		summarizeBy: sum
+		sourceColumn: total_engagement
+
+	column reach
+		dataType: int64
+		formatString: #,0
+		lineageTag: d562fb3f-5119-4fcf-9678-1ee97a964f61
+		summarizeBy: sum
+		sourceColumn: reach
+
+	column impressions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1f63639c-0892-459e-8bde-0b2b551111f7
+		summarizeBy: sum
+		sourceColumn: impressions
+
+	column engagement_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9f51ebed-0d5c-4634-8122-e1a38389bc30
+		summarizeBy: none
+		sourceColumn: engagement_rate
+
+	column followers_gained
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3df1df98-14ad-4500-9504-93e2cb45ede6
+		summarizeBy: sum
+		sourceColumn: followers_gained
+
+	column performance_tier
+		dataType: string
+		lineageTag: 8e71641a-3b4c-4668-9eb1-7b7f8f99180e
+		summarizeBy: none
+		sourceColumn: performance_tier
+		sortByColumn: performance_tier_order
+
+	column performance_tier_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40cc4237-e946-4713-b109-a486c6cab148
+		summarizeBy: none
+		sourceColumn: performance_tier_order
+
+	partition fact_posts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\powerbi\data\fact_posts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"post_id", type text}, {"account_id", Int64.Type}, {"account_type", type text}, {"post_datetime", type datetime}, {"post_date", type date}, {"post_month", type date}, {"post_hour", Int64.Type}, {"day_of_week", type text}, {"day_of_week_num", Int64.Type}, {"daypart", type text}, {"media_type", type text}, {"content_category", type text}, {"traffic_source", type text}, {"has_call_to_action", type logical}, {"caption_length", Int64.Type}, {"caption_band", type text}, {"hashtags_count", Int64.Type}, {"hashtag_band", type text}, {"likes", Int64.Type}, {"comments", Int64.Type}, {"shares", Int64.Type}, {"saves", Int64.Type}, {"total_engagement", Int64.Type}, {"reach", Int64.Type}, {"impressions", Int64.Type}, {"engagement_rate", type number}, {"followers_gained", Int64.Type}, {"performance_tier", type text}, {"performance_tier_order", Int64.Type}}, "en-US"),
+				    Cased = Table.TransformColumns(Typed, {{"media_type", Text.Proper, type text}})
+				in
+				    Cased
+
+	annotation PBI_ResultType = Table
+

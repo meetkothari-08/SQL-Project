@@ -1,0 +1,159 @@
+table _Measures
+	lineageTag: 7e307b21-b4ef-49e9-9cd5-1c6609d0f78d
+
+	measure 'Total Posts' = COUNTROWS ( fact_posts )
+		formatString: #,0
+		lineageTag: 47a8a0b3-6f18-4624-807c-e85f9b9f7bb9
+
+	measure 'Total Engagement' = SUM ( fact_posts[total_engagement] )
+		formatString: #,0
+		lineageTag: d8a62d19-8b5a-4aa9-aa62-78d368b33326
+
+	measure 'Total Reach' = SUM ( fact_posts[reach] )
+		formatString: #,0
+		lineageTag: 0efdfb26-7509-4922-8e97-cea67b845f19
+
+	measure 'Total Impressions' = SUM ( fact_posts[impressions] )
+		formatString: #,0
+		lineageTag: c37354ea-34ab-4ca8-87b7-215802d16e3d
+
+	measure 'Engagement Rate' = DIVIDE ( [Total Engagement], [Total Impressions] )
+		formatString: 0.00%
+		lineageTag: cb6149d8-14fd-44db-856c-a8a4cf3a604e
+
+	measure 'Avg Engagement per Post' = DIVIDE ( [Total Engagement], [Total Posts] )
+		formatString: #,0
+		lineageTag: 7828dfb6-423b-4b60-87da-7fac75c71574
+
+	measure 'Avg Reach per Post' = DIVIDE ( [Total Reach], [Total Posts] )
+		formatString: #,0
+		lineageTag: 6b4d17a8-d15b-45b9-9777-13bcb1d5737d
+
+	measure 'Save Rate' = DIVIDE ( SUM ( fact_posts[saves] ), [Total Impressions] )
+		formatString: 0.00%
+		lineageTag: 3629c993-3931-49a2-a300-41f99b2b8b62
+
+	measure 'Share Rate' = DIVIDE ( SUM ( fact_posts[shares] ), [Total Impressions] )
+		formatString: 0.00%
+		lineageTag: 0db72a7d-7aac-4a36-9876-c5feff5bf8e4
+
+	measure 'Viral Posts %' =
+			DIVIDE (
+			    CALCULATE ( [Total Posts], fact_posts[performance_tier] = "Viral" ),
+			    [Total Posts]
+			)
+		formatString: 0.0%
+		lineageTag: 42bb0d80-887f-4a49-8bd2-6094268c72e4
+
+	measure 'Top Tier Posts %' =
+			DIVIDE (
+			    CALCULATE ( [Total Posts], fact_posts[performance_tier] IN { "High", "Viral" } ),
+			    [Total Posts]
+			)
+		formatString: 0.0%
+		lineageTag: d1686f8e-a873-4808-9167-d144d90c214f
+
+	measure 'Engagement Share' =
+			DIVIDE (
+			    [Total Engagement],
+			    CALCULATE ( [Total Engagement], ALL ( fact_posts[Decile Label], fact_posts[Engagement Decile] ) )
+			)
+		formatString: 0.0%
+		lineageTag: c90891dd-6ee2-4016-a90e-a536b447298c
+
+	measure 'Cumulative Engagement %' =
+			VAR CurrentDecile = MAX ( fact_posts[Engagement Decile] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE (
+			            [Total Engagement],
+			            ALL ( fact_posts[Decile Label], fact_posts[Engagement Decile] ),
+			            fact_posts[Engagement Decile] <= CurrentDecile
+			        ),
+			        CALCULATE ( [Total Engagement], ALL ( fact_posts[Decile Label], fact_posts[Engagement Decile] ) )
+			    )
+		formatString: 0.0%
+		lineageTag: e3de6640-9d47-4751-a351-004371961638
+
+	measure 'Benchmark ER' = CALCULATE ( [Engagement Rate], ALLSELECTED ( dim_account ) )
+		formatString: 0.00%
+		lineageTag: 7aa169c2-c764-4c0c-bc64-f176eb5863cc
+
+	measure 'ER vs Benchmark' = DIVIDE ( [Engagement Rate] - [Benchmark ER], [Benchmark ER] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 3274182e-0ab5-41bc-abc5-be1fce74cdf4
+
+	measure 'Reach per Follower' =
+			DIVIDE (
+			    [Total Reach],
+			    SUMX ( fact_posts, RELATED ( dim_account[follower_count] ) )
+			)
+		formatString: 0.00
+		lineageTag: c0f397ca-2487-40b7-bc60-85fc57419bef
+
+	measure 'Account ER Rank' =
+			IF (
+			    HASONEVALUE ( dim_account[account_name] ),
+			    RANKX ( ALLSELECTED ( dim_account ), [Engagement Rate], , DESC, DENSE )
+			)
+		formatString: 0
+		lineageTag: 111c5ca5-757d-4529-82d4-bb2e484d3282
+
+	measure 'Engagement Prev Month' = CALCULATE ( [Total Engagement], DATEADD ( dim_date[Date], -1, MONTH ) )
+		formatString: #,0
+		lineageTag: 24691951-79a3-4973-bf2e-1a863bfce059
+
+	measure 'Engagement MoM %' = DIVIDE ( [Total Engagement] - [Engagement Prev Month], [Engagement Prev Month] )
+		formatString: 0.0%
+		lineageTag: 1eb6beac-8742-43d3-9498-610c4dc788af
+
+	measure 'Selection Title' =
+			"Showing " & FORMAT ( [Total Posts], "#,0" ) & " posts | "
+			    & FORMAT ( MIN ( dim_date[Date] ), "mmm yyyy" ) & " - "
+			    & FORMAT ( MAX ( dim_date[Date] ), "mmm yyyy" )
+		lineageTag: b3e8f359-67ea-4269-b84f-29a9a87250e7
+
+	measure 'Total Likes' = SUM ( fact_posts[likes] )
+		formatString: #,0
+		lineageTag: 7de265d2-b8c1-4119-8df7-a2787b3f2d45
+
+	measure 'Total Comments' = SUM ( fact_posts[comments] )
+		formatString: #,0
+		lineageTag: add7232c-eb94-4c5c-8857-f464d9fcc228
+
+	measure 'Total Shares' = SUM ( fact_posts[shares] )
+		formatString: 0.0%
+		lineageTag: 4747588e-228f-461a-bbf9-9e5e30bf2b9f
+
+	measure 'Total Saves' = SUM ( fact_posts[saves] )
+		formatString: #,0
+		lineageTag: 9e178254-1e60-4b84-a7fe-b2033efcfd59
+
+	measure Followers = SUM ( dim_account[follower_count] )
+		formatString: #,0
+		lineageTag: 9bb77572-3c8c-4507-a3f2-d967e1217e4d
+
+	measure 'Lever Gap (pts)' = SUM ( lever_impact[gap_pct_points] )
+		formatString: 0.00
+		lineageTag: 23f7e3e1-0c52-424c-a605-bce8f374df4b
+
+	measure 'Top 10% Share' = CALCULATE ( [Engagement Share], fact_posts[Engagement Decile] = 1 )
+		formatString: 0.0%
+		lineageTag: e8f6ddaf-e959-4d76-8fea-3903153f249c
+
+	measure 'Benchmark Color' = IF ( [ER vs Benchmark] >= 0, "#2E9E6A", "#E1306C" )
+		isHidden
+		lineageTag: ef50ae9b-ed52-4554-ae2a-bad77c5fac5d
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 12ff8d7b-0ffb-4650-9212-464c768ae8c8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE ( "Placeholder", STRING, { { "" } } )
+
