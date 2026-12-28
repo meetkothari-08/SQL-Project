@@ -1,0 +1,58 @@
+table lever_impact
+	lineageTag: fb56a568-88e1-49fc-b476-beea49664dac
+
+	column dimension
+		dataType: string
+		lineageTag: e2cb6903-a5f3-45b3-a422-31f7b55729dd
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column best_segment
+		dataType: string
+		lineageTag: efb55c71-6501-4166-aa58-5fef2d9016f8
+		summarizeBy: none
+		sourceColumn: best_segment
+
+	column best_er_pct
+		dataType: double
+		lineageTag: b44aee14-1d6e-4d65-a755-e9eb9bc73da7
+		summarizeBy: none
+		sourceColumn: best_er_pct
+
+	column worst_segment
+		dataType: string
+		lineageTag: b2405150-999f-4adc-a01e-5d98de86854b
+		summarizeBy: none
+		sourceColumn: worst_segment
+
+	column worst_er_pct
+		dataType: double
+		lineageTag: 11cf310f-e1dd-4355-aa35-4dc86d782d1e
+		summarizeBy: none
+		sourceColumn: worst_er_pct
+
+	column gap_pct_points
+		dataType: double
+		formatString: 0.00
+		lineageTag: beb8b6a8-1ead-41da-b81a-7c7c9b1a448b
+		summarizeBy: sum
+		sourceColumn: gap_pct_points
+
+	column relative_gap_pct
+		dataType: double
+		lineageTag: 6348c7c2-35f1-4e37-bc1b-5b41d5355ba6
+		summarizeBy: none
+		sourceColumn: relative_gap_pct
+
+	partition lever_impact = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\outputs\analysis\c5_lever_impact_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"dimension", type text}, {"best_segment", type text}, {"best_er_pct", type number}, {"worst_segment", type text}, {"worst_er_pct", type number}, {"gap_pct_points", type number}, {"relative_gap_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

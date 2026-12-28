@@ -1,0 +1,8 @@
+relationship fact_to_account
+	fromColumn: fact_posts.account_id
+	toColumn: dim_account.account_id
+
+relationship fact_to_date
+	fromColumn: fact_posts.post_date
+	toColumn: dim_date.Date
+

@@ -111,3 +111,29 @@ SELECT
 FROM instagram_posts
 GROUP BY performance_bucket_label
 ORDER BY MIN(engagement_rate);
+
+
+-- 9. Does performance_bucket_label just restate engagement rate?
+-- Split all posts into four equal groups by engagement rate alone and count how
+-- often that gives the same tier as the label. Random labels would match 25%.
+-- @name: dq09_tier_vs_engagement_rate_quartile
+WITH ranked AS (
+    SELECT
+        CASE performance_bucket_label
+            WHEN 'low'    THEN 1
+            WHEN 'medium' THEN 2
+            WHEN 'high'   THEN 3
+            WHEN 'viral'  THEN 4
+        END                                           AS label_tier,
+        NTILE(4) OVER (
+            ORDER BY (likes + comments + shares + saves) * 1.0 / NULLIF(impressions, 0), post_id
+        )                                             AS rate_quartile
+    FROM instagram_posts
+)
+SELECT
+    COUNT(*)                                          AS posts,
+    SUM(CASE WHEN label_tier = rate_quartile THEN 1 ELSE 0 END)
+                                                      AS matching_posts,
+    ROUND(100.0 * SUM(CASE WHEN label_tier = rate_quartile THEN 1 ELSE 0 END) / COUNT(*), 1)
+                                                      AS pct_matching
+FROM ranked;

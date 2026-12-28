@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Instagram_Engagement_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3322b99e-fa0d-4587-a2e7-e19fa3d28e83"
+  }
+}

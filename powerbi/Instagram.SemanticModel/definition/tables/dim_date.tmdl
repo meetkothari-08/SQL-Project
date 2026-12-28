@@ -1,0 +1,77 @@
+table dim_date
+	lineageTag: 9f336691-9b02-4732-93e3-2cfce69c6b90
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 10353255-c06a-46d2-8749-647b9dc62737
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c457dac-fc36-420a-80a7-ab5ec326cf92
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Month Num'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 72f111de-6834-49e7-861c-3c18e400deb4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Num]
+
+	column Month
+		dataType: string
+		lineageTag: ecf91306-592a-430f-af52-45b78fef0c82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Start'
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 58e09a85-5830-4670-a3b4-de4da83bf37f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Start]
+
+	column Weekday
+		dataType: string
+		lineageTag: 2b0a8561-e64f-48a0-b340-f7da98e85a8e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday Num'
+
+	column 'Weekday Num'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bd6fef8-fe24-4b6c-ad80-d99784ccb43b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday Num]
+
+	partition dim_date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2024, 11, 1 ), DATE ( 2025, 11, 30 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month Num", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "mmm yyyy" ),
+				    "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				    "Weekday", FORMAT ( [Date], "dddd" ),
+				    "Weekday Num", WEEKDAY ( [Date], 2 )
+				)
+

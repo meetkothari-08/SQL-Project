@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38305001469382,
+            "y": 25
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "7e307b21-b4ef-49e9-9cd5-1c6609d0f78d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38305001469382,
+            "y": -34.422348979922816
+          },
+          "nodeIndex": "dim_account",
+          "nodeLineageTag": "5f2c0623-6e14-4ba9-ae08-32925afeb4df",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 7.5627617996773893
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "9f336691-9b02-4732-93e3-2cfce69c6b90",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3830500146937,
+            "y": 87
+          },
+          "nodeIndex": "dq_checks",
+          "nodeLineageTag": "844dd408-a330-4157-9012-cfaf73b8d290",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20156119318534,
+            "y": -15.577651020077155
+          },
+          "nodeIndex": "fact_posts",
+          "nodeLineageTag": "5150bac2-d7db-43e5-a9ac-15de56b65c3d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3830500146937,
+            "y": 51
+          },
+          "nodeIndex": "lever_impact",
+          "nodeLineageTag": "fb56a568-88e1-49fc-b476-beea49664dac",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
